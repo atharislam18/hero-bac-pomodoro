@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: hero-study-app
+    runtime: static
+    buildCommand: echo "HERO STUDY static PWA - no build step required"
+    staticPublishPath: .
+    headers:
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /manifest.webmanifest
+        name: Cache-Control
+        value: no-cache
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /icons/*
+        name: Cache-Control
+        value: public, max-age=604800
