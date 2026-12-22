@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+<defs>
+ <linearGradient id="glass" x1="112" y1="77" x2="569" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#60E6C9" stop-opacity=".95"/><stop offset="1" stop-color="#1D9B8A" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="gold" x1="250" y1="218" x2="463" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE5A3"/><stop offset="1" stop-color="#C89442"/></linearGradient>
+ <linearGradient id="book" x1="223" y1="218" x2="497" y2="433" gradientUnits="userSpaceOnUse"><stop stop-color="#F3FFFF"/><stop offset="1" stop-color="#A7E9D7"/></linearGradient>
+ <filter id="shadow" x="115" y="116" width="506" height="400" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<circle cx="376" cy="260" r="190" stroke="#72E6D2" stroke-opacity=".18" stroke-width="2" stroke-dasharray="7 12"/>
+<circle cx="376" cy="260" r="144" stroke="#F4D48B" stroke-opacity=".22" stroke-width="2"/>
+<circle cx="376" cy="260" r="105" fill="#43D6BC" fill-opacity=".08"/>
+<ellipse cx="370" cy="445" rx="205" ry="28" fill="#001D23" fill-opacity=".4" filter="url(#shadow)"/>
+<path d="M220 224c54-29 104-25 155 13v167c-52-37-103-41-155-12V224Z" fill="url(#book)" stroke="#D7FFF5" stroke-width="5"/>
+<path d="M375 237c51-38 101-42 155-13v168c-52-29-103-25-155 12V237Z" fill="#D7F7EF" stroke="#D7FFF5" stroke-width="5"/>
+<path d="M375 237v167" stroke="#63B9A8" stroke-width="7" stroke-linecap="round"/>
+<path d="M249 263c38-15 70-12 101 8M249 295c38-15 70-12 101 8M249 327c38-15 70-12 101 8M501 263c-38-15-70-12-101 8M501 295c-38-15-70-12-101 8M501 327c-38-15-70-12-101 8" stroke="#72B9A8" stroke-width="7" stroke-linecap="round" opacity=".72"/>
+<path d="m375 91 19 38 42 6-30 29 7 42-38-20-38 20 7-42-30-29 42-6 19-38Z" fill="url(#gold)" stroke="#FFF0C9" stroke-width="4"/>
+<path d="m558 174 11 22 24 4-17 16 4 24-22-12-21 12 4-24-17-16 24-4 10-22Z" fill="#68E5D0"/>
+<path d="m164 292 9 18 20 3-14 14 3 20-18-10-18 10 3-20-14-14 20-3 9-18Z" fill="#F2D28B"/>
+<path d="M175 165c-24 36-33 77-28 118M574 316c-6 42-28 79-62 108" stroke="url(#glass)" stroke-width="8" stroke-linecap="round"/>
+<path d="M209 125c-20-17-38-15-54 6 19 4 35 2 54-6Zm355 293c22 10 41 4 51-21-20 3-36 10-51 21Z" fill="#5BE0C2" fill-opacity=".7"/>
+</svg>

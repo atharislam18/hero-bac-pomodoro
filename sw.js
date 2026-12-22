@@ -1,7 +1,8 @@
-/* HERO STUDY — offline-first service worker */
-const VERSION = '2026-12-22.3';
+/* HERO STUDY — offline-first application shell and local artwork */
+const VERSION = '2026-12-23.1';
 const APP_CACHE = `hero-study-app-${VERSION}`;
-const CDN_CACHE = `hero-study-cdn-${VERSION}`;
+const CDN_CACHE = `hero-study-cdn-${VERSION}';
+
 const APP_FILES = [
   './',
   './index.html',
@@ -10,8 +11,14 @@ const APP_FILES = [
   './offline.html',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './assets/hero-study-illustration.svg',
+  './assets/focus-orbit.svg',
+  './assets/quran-geometry.svg',
+  './assets/sound-waves.svg',
+  './assets/planner-notes.svg'
 ];
+
 const SAFE_CDN_HOSTS = new Set(['cdnjs.cloudflare.com']);
 
 self.addEventListener('install', (event) => {
@@ -41,8 +48,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
 
-  // Cache Font Awesome static assets after the first successful online load.
-  // Live radio, YouTube, remote Quran audio and API calls are deliberately not cached in bulk.
+  // External icons/CSS are cached after the browser has fetched them online once.
+  // Media streams, YouTube and remote Quran audio are intentionally never precached.
   if (url.origin !== self.location.origin) {
     if (!SAFE_CDN_HOSTS.has(url.hostname)) return;
     event.respondWith((async () => {
@@ -64,6 +71,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // The app shell and all artwork are cache-first once installed.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(APP_CACHE);
@@ -93,6 +101,8 @@ self.addEventListener('fetch', (event) => {
       }
       return response;
     } catch (error) {
+      const fallback = await cache.match(request);
+      if (fallback) return fallback;
       throw error;
     }
   })());

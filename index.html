@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b2b20">
+  <meta name="theme-color" content="#073A3B">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="HERO STUDY — منصة الدراسة والتركيز والمصحف والمهام للطلاب.">
   <meta name="application-name" content="HERO STUDY">
@@ -19,51 +19,51 @@
   <style>
     :root {
       color-scheme: dark;
-      --primary: #147d55;
-      --primary-dark: #0b2b20;
-      --primary-light: #39b980;
-      --primary-bg: #071b14;
-      --card-bg: #0b2b20;
-      --card-border: rgba(106, 185, 145, .20);
-      --card-shadow: 0 18px 48px rgba(0, 0, 0, .28);
-      --shadow-glow-primary: 0 12px 30px rgba(20, 125, 85, .22);
-      --primary-text: #eef8f1;
-      --primary-text-m: #a8c7b6;
+      --primary: #18B58A;
+      --primary-dark: #073A3B;
+      --primary-light: #56E0C2;
+      --primary-bg: #061D22;
+      --card-bg: #0B3035;
+      --card-border: rgba(86, 224, 194, .22);
+      --card-shadow: 0 22px 60px rgba(0, 12, 18, .34);
+      --shadow-glow-primary: 0 14px 38px rgba(24, 181, 138, .22);
+      --primary-text: #ECFFFC;
+      --primary-text-m: #A8D0CC;
       --radius: 22px;
       --radius-sm: 12px;
-      background: #071b14;
+      background: #061D22;
     }
-    html { min-height: 100%; background: #071b14; }
+    html { min-height: 100%; background: #061D22; }
     body {
       min-height: 100vh;
       margin: 0;
       padding: max(12px, env(safe-area-inset-top)) 10px max(22px, env(safe-area-inset-bottom));
       box-sizing: border-box;
-      color: #eef8f1;
+      color: #ECFFFC;
       background:
-        radial-gradient(ellipse at 12% 0%, rgba(20,125,85,.20), transparent 38%),
-        radial-gradient(ellipse at 92% 88%, rgba(57,185,128,.10), transparent 34%),
-        #071b14;
+        radial-gradient(ellipse at 12% 0%, rgba(24,181,138,.20), transparent 38%),
+        radial-gradient(ellipse at 92% 88%, rgba(54,206,198,.12), transparent 34%),
+        #061D22;
       font-family: 'Tajawal', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     .hero-pwa-status {
       position: fixed; top: 10px; right: 10px; z-index: 100000;
       display: inline-flex; align-items: center; gap: 7px;
-      padding: 7px 11px; border: 1px solid rgba(119,190,151,.25);
-      border-radius: 999px; color: #d8f5e4; background: rgba(5,28,19,.88);
+      padding: 7px 11px; border: 1px solid rgba(86,224,194,.28);
+      border-radius: 999px; color: #DDFBF5; background: rgba(5,33,39,.92);
       box-shadow: 0 8px 24px rgba(0,0,0,.22); backdrop-filter: blur(12px);
       font: 700 11px/1.2 'Segoe UI', Tahoma, sans-serif;
       pointer-events: none;
     }
-    .hero-pwa-status .dot { width: 7px; height: 7px; border-radius: 50%; background: #48d597; }
-    .hero-pwa-status[data-online="false"] .dot { background: #e6b85c; }
-    .hero-pwa-status[data-online="false"] { color: #ffe3a5; }
+    .hero-pwa-status .dot { width: 7px; height: 7px; border-radius: 50%; background: #52E3C2; }
+    .hero-pwa-status[data-online="false"] .dot { background: #F1C978; }
+    .hero-pwa-status[data-online="false"] { color: #FFE7B4; }
     #hero-pwa-install {
       position: fixed; z-index: 100001; left: 14px;
       bottom: max(22px, calc(env(safe-area-inset-bottom) + 18px));
-      border: 1px solid rgba(216,181,109,.55); border-radius: 999px;
-      padding: 12px 17px; color: #071b14; background: linear-gradient(135deg,#e2c37e,#c89c4c);
+      border: 1px solid rgba(241,201,120,.65); border-radius: 999px;
+      padding: 12px 17px; color: #071b14; background: linear-gradient(135deg,#F7D88D,#D6A54F);
       box-shadow: 0 10px 28px rgba(0,0,0,.28); cursor: pointer;
       font: 900 13px/1.2 'Segoe UI', Tahoma, sans-serif;
     }
@@ -73,7 +73,7 @@
       position: fixed; left: 14px; bottom: max(74px, calc(env(safe-area-inset-bottom) + 70px));
       z-index: 100000; max-width: min(330px, calc(100vw - 28px));
       padding: 9px 12px; border: 1px solid rgba(119,190,151,.2); border-radius: 12px;
-      color: #d4eadc; background: rgba(5,28,19,.92); font: 600 11px/1.5 'Segoe UI', Tahoma, sans-serif;
+      color: #DDFBF5; background: rgba(5,33,39,.94); font: 600 11px/1.5 'Segoe UI', Tahoma, sans-serif;
       box-shadow: 0 8px 22px rgba(0,0,0,.2); display: none;
     }
     .hero-offline-note.show { display: block; }
@@ -90,21 +90,21 @@
        1. المتغيرات والنظام البصري المعزول والمتناسق داخليا مع قالب بلوجر 
        ========================================================================= */ 
     .hb-ultra-wrapper { 
-        --p-color: var(--primary, #7c3aed); 
-        --p-dark: var(--primary-dark, #5b21b6); 
-        --p-light: var(--primary-light, #a78bfa); 
-        --p-soft: rgba(124, 58, 237, 0.10); 
-        --p-ring: rgba(124, 58, 237, 0.24); 
+        --p-color: var(--primary, #18b58a); 
+        --p-dark: var(--primary-dark, #073a3b); 
+        --p-light: var(--primary-light, #56e0c2); 
+        --p-soft: rgba(24, 181, 138, 0.12); 
+        --p-ring: rgba(86, 224, 194, 0.26); 
  
         --bg: var(--primary-bg, #f8fafc); 
         --c-bg: var(--card-bg, #ffffff); 
         --c-border: var(--card-border, #e2e8f0); 
         --c-shadow: var(--card-shadow, 0 10px 28px rgba(15, 23, 42, 0.06)); 
-        --c-glow: var(--shadow-glow-primary, 0 10px 24px rgba(124, 58, 237, 0.18)); 
+        --c-glow: var(--shadow-glow-primary, 0 12px 30px rgba(24, 181, 138, 0.22)); 
  
         --text-dark: var(--primary-text, #0f172a); 
         --text-sub: var(--primary-text-m, #64748b); 
-        --success: #10b981; 
+        --success: #2DD4A5; 
         --warning: #f59e0b; 
         --danger: #ef4444; 
  
@@ -2168,6 +2168,153 @@
     } 
 
   </style>
+<style id="hero-modern-offline-theme">
+
+  /* HERO STUDY — Aurora Forest visual system (local/offline artwork) */
+  :root {
+    --hero-ink: #061D22;
+    --hero-deep: #073A3B;
+    --hero-emerald: #18B58A;
+    --hero-mint: #56E0C2;
+    --hero-gold: #F1C978;
+    --hero-paper: #ECFFFC;
+  }
+  html, body { background-color: var(--hero-ink); }
+  body {
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(24,181,138,.22), transparent 38%),
+      radial-gradient(ellipse at 88% 16%, rgba(38,174,192,.17), transparent 32%),
+      radial-gradient(ellipse at 82% 92%, rgba(96,88,190,.10), transparent 34%),
+      linear-gradient(145deg,#061D22 0%,#082B31 54%,#061D22 100%);
+  }
+  .hero-pwa-status {
+    border-color: rgba(86,224,194,.35) !important;
+    color: #DDFBF5 !important;
+    background: rgba(5,33,39,.94) !important;
+    box-shadow: 0 12px 34px rgba(0,10,15,.28), inset 0 1px 0 rgba(255,255,255,.05) !important;
+  }
+  #hero-pwa-install {
+    border-color: rgba(241,201,120,.72) !important;
+    background: linear-gradient(135deg,#F7D88D 0%,#D6A54F 100%) !important;
+    box-shadow: 0 12px 32px rgba(214,165,79,.25), 0 8px 20px rgba(0,0,0,.28) !important;
+  }
+  .hb-ultra-wrapper {
+    --p-color:#18B58A !important;
+    --p-dark:#073A3B !important;
+    --p-light:#56E0C2 !important;
+    --p-soft:rgba(24,181,138,.13) !important;
+    --p-ring:rgba(86,224,194,.27) !important;
+    --c-bg:rgba(8,38,44,.94) !important;
+    --c-border:rgba(86,224,194,.20) !important;
+    --c-shadow:0 24px 70px rgba(0,12,18,.34) !important;
+    --c-glow:0 14px 34px rgba(24,181,138,.20) !important;
+    --text-dark:#ECFFFC !important;
+    --text-sub:#A8D0CC !important;
+    background:
+      radial-gradient(ellipse at 94% 0%,rgba(33,158,149,.08),transparent 35%),
+      linear-gradient(155deg,rgba(10,46,51,.97),rgba(6,29,34,.98)) !important;
+    border:1px solid rgba(86,224,194,.20) !important;
+    box-shadow:0 26px 76px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.035) !important;
+    backdrop-filter:blur(18px);
+  }
+  .hb-ultra-wrapper .hb-quran-banner {
+    background:linear-gradient(125deg,#073A3B 0%,#087B70 52%,#176F73 100%) !important;
+    border:1px solid rgba(154,245,220,.25);
+    box-shadow:0 18px 42px rgba(3,39,43,.40),inset 0 1px 0 rgba(255,255,255,.12) !important;
+    min-height:220px;
+  }
+  .hb-ultra-wrapper .hb-banner-art {
+    position:absolute;
+    inset-inline-end:clamp(6px,3vw,28px);
+    top:50%;
+    transform:translateY(-48%);
+    width:clamp(150px,27%,270px);
+    height:auto;
+    object-fit:contain;
+    opacity:.40;
+    pointer-events:none;
+    z-index:0;
+    filter:drop-shadow(0 18px 25px rgba(0,18,24,.24));
+  }
+  .hb-ultra-wrapper .hb-banner-top,
+  .hb-ultra-wrapper .hb-quote-body,
+  .hb-ultra-wrapper .hb-daily-goal-bar,
+  .hb-ultra-wrapper .hb-weekly-drawer {
+    position:relative;
+    z-index:1;
+  }
+  .hb-ultra-wrapper .hb-stat-pill {
+    border-color:rgba(220,255,247,.24) !important;
+    background:rgba(3,42,44,.28) !important;
+    backdrop-filter:blur(9px);
+  }
+  .hb-ultra-wrapper .hb-quran-quote { text-shadow:0 2px 18px rgba(0,25,27,.20); }
+  .hb-ultra-wrapper .hb-card {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    background:linear-gradient(145deg,rgba(12,51,56,.96),rgba(7,35,41,.98)) !important;
+    border-color:rgba(86,224,194,.17) !important;
+    box-shadow:0 12px 34px rgba(0,12,18,.20),inset 0 1px 0 rgba(255,255,255,.035);
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  }
+  .hb-ultra-wrapper .hb-card:hover {
+    transform:translateY(-2px);
+    border-color:rgba(86,224,194,.34) !important;
+    box-shadow:0 18px 42px rgba(0,12,18,.28),0 0 24px rgba(24,181,138,.07);
+  }
+  .hb-ultra-wrapper .hb-card > * { position:relative; z-index:1; }
+  .hb-ultra-wrapper #hb-section-timer::after,
+  .hb-ultra-wrapper #hb-section-quran::after,
+  .hb-ultra-wrapper #hb-section-mixer::after,
+  .hb-ultra-wrapper #hb-section-planner::after {
+    content:"";
+    position:absolute;
+    inset-inline-end:-18px;
+    bottom:-24px;
+    width:clamp(110px,18vw,168px);
+    aspect-ratio:1;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:contain;
+    opacity:.18;
+    pointer-events:none;
+    z-index:0;
+    filter:saturate(1.15);
+  }
+  .hb-ultra-wrapper #hb-section-timer::after { background-image:url("./assets/focus-orbit.svg"); }
+  .hb-ultra-wrapper #hb-section-quran::after { background-image:url("./assets/quran-geometry.svg"); }
+  .hb-ultra-wrapper #hb-section-mixer::after { background-image:url("./assets/sound-waves.svg"); }
+  .hb-ultra-wrapper #hb-section-planner::after { background-image:url("./assets/planner-notes.svg"); }
+  .hb-ultra-wrapper button,
+  .hb-ultra-wrapper input,
+  .hb-ultra-wrapper select,
+  .hb-ultra-wrapper textarea { accent-color:#18B58A; }
+  .hb-ultra-wrapper button:focus-visible,
+  .hb-ultra-wrapper input:focus-visible,
+  .hb-ultra-wrapper select:focus-visible,
+  .hb-ultra-wrapper textarea:focus-visible {
+    outline:2px solid #56E0C2;
+    outline-offset:3px;
+  }
+  @media (max-width:650px) {
+    .hb-ultra-wrapper .hb-quran-banner { min-height:0; }
+    .hb-ultra-wrapper .hb-banner-art {
+      inset-inline-end:-26px;
+      top:auto;
+      bottom:-12px;
+      transform:none;
+      width:clamp(126px,42vw,190px);
+      opacity:.23;
+    }
+    .hb-ultra-wrapper .hb-quran-quote { max-width:88%; }
+    .hb-ultra-wrapper .hb-card:hover { transform:none; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .hb-ultra-wrapper .hb-card { transition:none !important; }
+  }
+
+</style>
 </head>
 <body>
 <!-- ====== المحتوى الجاهز للنشر مباشرة داخل منشور بلوجر ====== --> 
@@ -2175,7 +2322,8 @@
     <div class="hb-container"> 
  
         <!-- 1. البانر القرآني وإحصائيات الطالب --> 
-        <div class="hb-quran-banner"> 
+        <div class="hb-quran-banner">
+            <img class="hb-banner-art" src="./assets/hero-study-illustration.svg" alt="" aria-hidden="true" decoding="async" fetchpriority="high"> 
             <div class="hb-banner-top"> 
                 <div class="hb-stats-pills"> 
                     <div class="hb-stat-pill"> 
