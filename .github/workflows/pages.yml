@@ -1,0 +1,53 @@
+name: Deploy HERO STUDY to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble HERO STUDY offline-first site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cat .deployment/hero-site-*.b64 | base64 --decode > /tmp/hero-study.tar.xz
+          xz --test /tmp/hero-study.tar.xz
+          tar -xJf /tmp/hero-study.tar.xz -C _site
+          test -s _site/index.html
+          test -s _site/manifest.webmanifest
+          test -s _site/sw.js
+          test -s _site/pwa-register.js
+          touch _site/.nojekyll
+          echo "Prepared files:"
+          find _site -maxdepth 2 -type f -printf '%P (%s bytes)\n' | sort
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
