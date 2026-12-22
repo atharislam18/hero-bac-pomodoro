@@ -24,23 +24,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure GitHub Pages
+      - name: Enable and configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
-      - name: Assemble HERO STUDY offline-first site
+      - name: Prepare HERO STUDY site
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p _site
-          cat .deployment/hero-site-*.b64 | base64 --decode > /tmp/hero-study.tar.xz
-          xz --test /tmp/hero-study.tar.xz
-          tar -xJf /tmp/hero-study.tar.xz -C _site
+          if [ -f HERO_STUDY_GITHUB_READY.zip ]; then
+            unzip -q HERO_STUDY_GITHUB_READY.zip -d /tmp/hero-study-package
+            cp -a /tmp/hero-study-package/HERO_STUDY_GITHUB_READY/. _site/
+          elif [ -f index.html ] && [ -f manifest.webmanifest ] && [ -f sw.js ]; then
+            cp -a . _site/
+            rm -rf _site/.git _site/.github _site/_site
+          else
+            echo "::error::Upload HERO_STUDY_GITHUB_READY.zip to the repository root, or add index.html, manifest.webmanifest and sw.js to the root."
+            exit 1
+          fi
           test -s _site/index.html
           test -s _site/manifest.webmanifest
           test -s _site/sw.js
           test -s _site/pwa-register.js
           touch _site/.nojekyll
-          echo "Prepared files:"
+          echo "Prepared site files:"
           find _site -maxdepth 2 -type f -printf '%P (%s bytes)\n' | sort
 
       - name: Upload Pages artifact
@@ -48,6 +57,6 @@ jobs:
         with:
           path: _site
 
-      - name: Deploy to GitHub Pages
+      - name: Deploy HERO STUDY
         id: deployment
         uses: actions/deploy-pages@v4
