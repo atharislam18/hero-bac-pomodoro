@@ -1,5 +1,5 @@
 /* HERO STUDY — offline-first service worker */
-const VERSION = '2026-12-22.2';
+const VERSION = '2026-12-22.3';
 const APP_CACHE = `hero-study-app-${VERSION}`;
 const CDN_CACHE = `hero-study-cdn-${VERSION}`;
 const APP_FILES = [
@@ -9,6 +9,7 @@ const APP_FILES = [
   './pwa-register.js',
   './offline.html',
   './icons/icon-192.png',
+  './icons/icon-512.png',
   './icons/icon.svg'
 ];
 const SAFE_CDN_HOSTS = new Set(['cdnjs.cloudflare.com']);
