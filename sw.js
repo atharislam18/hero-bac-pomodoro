@@ -1,5 +1,5 @@
 /* HERO STUDY — offline-first application shell and local artwork */
-const VERSION = '2026-12-23.5';
+const VERSION = '2026-12-23.6';
 const APP_CACHE = `hero-study-app-${VERSION}`;
 const CDN_CACHE = 'hero-study-cdn-' + VERSION;
 
@@ -10,6 +10,8 @@ const APP_FILES = [
   './quran-offline.js',
   './manifest.webmanifest',
   './pwa-register.js',
+  './hero-dashboard.css',
+  './hero-dashboard.js',
   './offline.html',
   './icons/icon-192.png',
   './icons/icon-512.png',
