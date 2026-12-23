@@ -1,4 +1,4 @@
-# NOOR STUDY | نور
+# Pomodoro Hero BAC
 
 منصة تعليمية ومصحف إلكتروني قابل للتثبيت على الهاتف والحاسوب، مع دعم القراءة دون اتصال.
 
@@ -7,7 +7,7 @@ https://atharislam18.github.io/hero-bac-pomodoro/
 
 ## التثبيت
 - Windows: افتح الرابط في Chrome أو Edge ثم اختر تثبيت التطبيق.
-- Android: افتح الرابط في Chrome ثم اختر تثبيت NOOR STUDY.
+- Android: افتح الرابط في Chrome ثم اختر تثبيت Pomodoro Hero BAC.
 - iPhone/iPad: افتح الرابط في Safari ثم مشاركة ← إضافة إلى الشاشة الرئيسية.
 
 ## المصحف دون إنترنت
