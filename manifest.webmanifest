@@ -45,7 +45,7 @@
       "name": "ابدأ جلسة تركيز",
       "short_name": "التركيز",
       "description": "افتح مؤقت Pomodoro مباشرة",
-      "url": "./#focus",
+      "url": "./#hb-section-timer",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -57,7 +57,7 @@
       "name": "المصحف الشريف",
       "short_name": "المصحف",
       "description": "افتح مساحة القرآن والتلاوات",
-      "url": "./#quran",
+      "url": "./#hb-section-quran",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -69,7 +69,7 @@
       "name": "خطة الدراسة",
       "short_name": "المهام",
       "description": "افتح مخطط المهام والامتحانات",
-      "url": "./#planner",
+      "url": "./#hb-section-planner",
       "icons": [
         {
           "src": "icons/icon-192.png",

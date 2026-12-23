@@ -16,7 +16,7 @@
     set(k,v){try{localStorage.setItem(k,String(v))}catch(_){}},
     json(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:d}catch(_){return d}}
   };
-  function dateKey(d){const x=d||new Date();return new Date(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())).toISOString().slice(0,10)}
+  function dateKey(){return new Date().toISOString().slice(0,10)}
   const today=dateKey();
   let state=Object.assign({name:'',avatar:'🌟',xp:0,earned:{},lastAwardDay:today,lastAwardSessions:0,reduceMotion:false,compact:false},safe.json(APP_KEY,{}));
   if(!AVATARS.includes(state.avatar))state.avatar='🌟';
