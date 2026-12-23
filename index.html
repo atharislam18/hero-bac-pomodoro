@@ -4651,6 +4651,8 @@
     let startTimestamp = null; 
     let timerId = null; 
     let running = false; 
+    // Keeps the break cycle running and resumes study when the rest ends.
+    let autoResumeStudyAfterBreak = false;
     const originalTitle = document.title; 
  
     document.getElementById('hb-autostart-chk').checked = autoStartNext; 
@@ -4870,8 +4872,15 @@
                 : 'أحسنت أنهيت جلسة دراسة يمكنك الآن الاستمتاع بألعاب الاستراحة الهادئة'); 
             hbSwitchMode(nextMode); 
         } else { 
-            showToast('انتهت الاستراحة وتم إغلاق الألعاب تلقائيا للعودة للدراسة بهمة عالية'); 
-            hbSwitchMode('work'); 
+            const shouldResumeStudy = autoResumeStudyAfterBreak;
+            autoResumeStudyAfterBreak = false;
+            showToast('انتهت الاستراحة! نعود الآن إلى الدراسة تلقائياً 💪'); 
+            hbSwitchMode('work');
+            if (shouldResumeStudy) {
+                setTimeout(() => {
+                    if (mode === 'work' && !running) hbToggleTimer();
+                }, 450);
+            }
         } 
  
         if (autoStartNext) { 
@@ -4947,7 +4956,9 @@
         stopBreathExercise(); 
  
         const isFree = mode === 'free'; 
-        const isBreak = mode === 'break' || mode === 'longBreak'; 
+        const isBreak = mode === 'break' || mode === 'longBreak';
+        if (isBreak) autoResumeStudyAfterBreak = true;
+        else autoResumeStudyAfterBreak = false; 
  
         document.getElementById('hb-breath-box').classList.toggle('visible', isBreak); 
         document.getElementById('hb-games-panel').classList.toggle('visible', isBreak); 
@@ -4980,7 +4991,13 @@
             document.getElementById('tab-' + t).classList.toggle('active', mode === t); 
         }); 
         document.getElementById('hb-main-btn').innerHTML = '<i class="fa-solid fa-play"></i> ابدأ الجلسة'; 
-        updateTimerUI(); 
+        updateTimerUI();
+        // A rest period starts as soon as the student enters the break/game area.
+        if (isBreak) {
+            setTimeout(() => {
+                if ((mode === 'break' || mode === 'longBreak') && !running) hbToggleTimer();
+            }, 350);
+        }
     }; 
  
     window.hbResetTimer = function () { hbSwitchMode(mode); }; 
@@ -5052,6 +5069,7 @@
         document.getElementById('hb-games-body').style.display = 'block'; 
         document.getElementById('hb-games-collapse-btn').textContent = 'إخفاء'; 
         hbOnBreakGamesShow(); 
+        showToast('بدأ وقت الاستراحة! استمتع باللعب، وسيعود المؤقت للدراسة تلقائياً عند انتهائه.');
     }; 
  
     window.hbToggleGamesBody = function () { 
