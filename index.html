@@ -2346,6 +2346,59 @@
 #noor-audio-progress[hidden]{display:none}
 @media(max-width:560px){.noor-reader-tools{grid-template-columns:1fr 1fr}.noor-reader-tools input{grid-column:1/-1}.noor-ayah-list{font-size:23px;line-height:2.05}#noor-quran-reader{padding:10px}}
 </style>
+
+  <style id="hero-modes-style">
+    :root{--hero-accent:#1aa879;--hero-soft:#0b2b20}
+    html[data-hero-theme="kitty"]{color-scheme:light;--primary:#e86da9;--primary-dark:#8f3d69;--primary-light:#ffb6d6;--primary-bg:#fff2f8;--card-bg:#fffafd;--card-border:rgba(232,109,169,.24);--primary-text:#48263a;--primary-text-m:#8c6178}
+    html[data-hero-theme="heroes"]{color-scheme:dark;--primary:#4e91f5;--primary-dark:#142e61;--primary-light:#8fc4ff;--primary-bg:#08162f;--card-bg:#10254a;--card-border:rgba(93,157,255,.28);--primary-text:#f3f7ff;--primary-text-m:#b5caeb}
+    html[data-hero-theme="anime"]{color-scheme:dark;--primary:#b18cff;--primary-dark:#493675;--primary-light:#e1c5ff;--primary-bg:#171127;--card-bg:#241a38;--card-border:rgba(190,151,255,.25);--primary-text:#fff8ff;--primary-text-m:#d6c5e8}
+    html[data-hero-theme="gamer"]{color-scheme:dark;--primary:#36e0d1;--primary-dark:#123d50;--primary-light:#7cf8ec;--primary-bg:#071820;--card-bg:#0d2934;--card-border:rgba(54,224,209,.25);--primary-text:#efffff;--primary-text-m:#a9d8dd}
+    html[data-hero-theme="space"]{color-scheme:dark;--primary:#a48bff;--primary-dark:#34286e;--primary-light:#cfc2ff;--primary-bg:#100e2b;--card-bg:#1c1940;--card-border:rgba(164,139,255,.26);--primary-text:#f8f5ff;--primary-text-m:#c6c0e8}
+    html[data-hero-theme="forest"]{color-scheme:dark;--primary:#1aa879;--primary-dark:#0b2b20;--primary-light:#58c8b5;--primary-bg:#071b14;--card-bg:#0b2b20;--card-border:rgba(86,224,194,.22);--primary-text:#f2fff8;--primary-text-m:#b7d7c3}
+    html[data-hero-theme="kitty"] body{color:#48263a;background:radial-gradient(circle at 12% 5%,rgba(255,183,216,.55),transparent 34%),radial-gradient(circle at 92% 82%,rgba(255,223,237,.8),transparent 32%),#fff6fa}
+    html[data-hero-theme="heroes"] body{background:radial-gradient(circle at 12% 0,rgba(39,106,214,.3),transparent 35%),radial-gradient(circle at 90% 85%,rgba(221,57,73,.16),transparent 30%),#07162d}
+    html[data-hero-theme="anime"] body{background:radial-gradient(circle at 10% 0,rgba(163,117,255,.25),transparent 36%),radial-gradient(circle at 90% 85%,rgba(242,128,199,.16),transparent 30%),#120e23}
+    html[data-hero-theme="gamer"] body{background:radial-gradient(circle at 10% 0,rgba(25,218,197,.2),transparent 35%),radial-gradient(circle at 90% 85%,rgba(65,121,255,.2),transparent 30%),#06151d}
+    html[data-hero-theme="space"] body{background:radial-gradient(circle at 12% 0,rgba(129,103,255,.28),transparent 34%),radial-gradient(circle at 90% 85%,rgba(64,133,255,.16),transparent 30%),#0d0b25}
+    html[data-hero-theme="forest"] body{background:radial-gradient(ellipse at 12% 0%,rgba(24,181,138,.2),transparent 38%),radial-gradient(ellipse at 92% 88%,rgba(54,206,198,.12),transparent 34%),#071b14}
+    html[data-hero-theme="kitty"] .hb-ultra-wrapper{--p-soft:rgba(232,109,169,.13);--p-ring:rgba(232,109,169,.25)}
+    html[data-hero-theme="kitty"] .hb-quran-banner{background:linear-gradient(135deg,#9c416f,#ec79b0 58%,#f4a9cc)}
+    html[data-hero-theme="heroes"] .hb-quran-banner{background:linear-gradient(135deg,#102653,#2468bb 60%,#cf4054)}
+    html[data-hero-theme="anime"] .hb-quran-banner{background:linear-gradient(135deg,#35245e,#8058b8 60%,#c16fae)}
+    html[data-hero-theme="gamer"] .hb-quran-banner{background:linear-gradient(135deg,#073542,#087d83 60%,#245a9e)}
+    html[data-hero-theme="space"] .hb-quran-banner{background:linear-gradient(135deg,#211a57,#4d43a1 60%,#834fbc)}
+    .hero-theme-launch{position:fixed;top:12px;left:12px;z-index:100002;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 14px;background:rgba(8,28,30,.9);color:#fff;box-shadow:0 9px 26px rgba(0,0,0,.22);font:800 12px/1.2 'Segoe UI',Tahoma,sans-serif;cursor:pointer;backdrop-filter:blur(12px)}
+    .hero-theme-launch .hero-theme-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff9cc9;margin-inline-end:6px}
+    .hero-mode-overlay,.hero-boost-overlay{position:fixed;inset:0;z-index:100010;display:grid;place-items:center;padding:16px;background:rgba(4,12,22,.66);backdrop-filter:blur(10px)}
+    .hero-mode-overlay[hidden],.hero-boost-overlay[hidden]{display:none!important}
+    .hero-mode-card,.hero-boost-card{width:min(560px,100%);max-height:min(82dvh,740px);overflow:auto;border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:20px;background:linear-gradient(145deg,#112a2b,#101827);color:#f7fffb;box-shadow:0 24px 80px rgba(0,0,0,.42)}
+    .hero-mode-head,.hero-boost-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}
+    .hero-mode-head h2,.hero-boost-head h2{margin:0;font-size:clamp(18px,4vw,23px);font-weight:900}
+    .hero-mode-sub,.hero-boost-sub{margin:0 0 16px;color:#bed4d1;font-size:13px;line-height:1.7}
+    .hero-close{width:38px;height:38px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:19px;cursor:pointer}
+    .hero-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .hero-theme-option{position:relative;display:flex;align-items:center;gap:11px;min-height:78px;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.06);color:#fff;text-align:right;font:800 13px/1.45 inherit;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+    .hero-theme-option:active{transform:scale(.98)}
+    .hero-theme-option[aria-pressed="true"]{border-color:#73e5c5;background:rgba(76,211,171,.16);box-shadow:inset 0 0 0 1px rgba(115,229,197,.2)}
+    .hero-theme-emoji{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:14px;background:rgba(255,255,255,.12);font-size:25px}
+    .hero-theme-option small{display:block;color:#bfd0d2;font-size:10px;font-weight:600}
+    .hero-theme-foot{margin:14px 0 0;color:#a9c4c1;font-size:11px;line-height:1.6}
+    .hero-boost-dock{position:fixed;right:12px;bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));z-index:100003;display:flex;gap:7px;align-items:center;padding:7px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(7,28,26,.94);box-shadow:0 12px 34px rgba(0,0,0,.28);backdrop-filter:blur(14px)}
+    .hero-boost-icon{width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;transition:transform .18s,background .18s}
+    .hero-boost-icon:active{transform:scale(.9);background:rgba(88,200,181,.3)}
+    .hero-boost-label{padding:0 8px;color:#e8fff8;font:800 11px 'Segoe UI',Tahoma,sans-serif;white-space:nowrap}
+    .hero-boost-message{margin:15px 0;padding:22px 16px;border:1px solid rgba(111,223,190,.25);border-radius:18px;background:radial-gradient(circle at 0 0,rgba(82,219,177,.14),transparent 60%),rgba(255,255,255,.06);font-size:clamp(19px,4.7vw,25px);font-weight:900;line-height:1.8;text-align:center}
+    .hero-boost-tag{display:block;margin-top:9px;color:#9fe8ce;font-size:11px;font-weight:700;text-align:center}
+    .hero-boost-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .hero-boost-action{flex:1;min-height:42px;padding:10px 13px;border:1px solid rgba(114,230,193,.3);border-radius:13px;background:rgba(66,193,154,.14);color:#edfff8;font:800 12px inherit;cursor:pointer}
+    .hero-boost-count{margin-top:12px;color:#a8c9c4;font-size:11px;text-align:center}
+    .hero-float{animation:heroFloat 3.5s ease-in-out infinite}
+    @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @media(max-width:520px){.hero-theme-launch{top:48px;left:8px;padding:9px 11px}.hero-mode-card,.hero-boost-card{padding:15px;border-radius:19px}.hero-theme-grid{gap:8px}.hero-theme-option{min-height:72px;padding:9px;gap:8px;font-size:12px}.hero-theme-emoji{flex-basis:38px;height:38px;font-size:22px}.hero-boost-dock{right:8px;bottom:max(12px,calc(env(safe-area-inset-bottom) + 8px));gap:4px;padding:5px}.hero-boost-icon{width:38px;height:38px;font-size:18px}.hero-boost-label{display:none}}
+    @media(min-width:900px){.hero-theme-launch{top:14px}.hero-boost-dock{right:22px;bottom:22px}}
+    @media(prefers-reduced-motion:reduce){.hero-float{animation:none}}
+  </style>
+
 </head>
 <body>
 <!-- ====== المحتوى الجاهز للنشر مباشرة داخل منشور بلوجر ====== --> 
@@ -3225,6 +3278,98 @@
     <span class="dot" aria-hidden="true"></span><span id="hero-pwa-status-text">جارٍ تجهيز التطبيق</span>
   </div>
   <div class="hero-offline-note" id="hero-offline-note" role="status" aria-live="polite"></div>
+
+  <button class="hero-theme-launch" id="hero-theme-launch" type="button" aria-haspopup="dialog" aria-controls="hero-mode-overlay"><span class="hero-theme-dot"></span> المودات والألوان</button>
+  <section class="hero-mode-overlay" id="hero-mode-overlay" hidden>
+    <div class="hero-mode-card" role="dialog" aria-modal="true" aria-labelledby="hero-mode-title">
+      <div class="hero-mode-head"><h2 id="hero-mode-title">اختر عالمك المفضل ✨</h2><button class="hero-close" type="button" data-close-modes aria-label="إغلاق">×</button></div>
+      <p class="hero-mode-sub">غيّر ألوان وأجواء التطبيق في أي وقت. اختيارك يُحفظ تلقائياً على جهازك.</p>
+      <div class="hero-theme-grid">
+        <button class="hero-theme-option" type="button" data-hero-theme-option="kitty" aria-pressed="false"><span class="hero-theme-emoji hero-float">🎀</span><span>هيلو كيتي<small>وردي لطيف وقلوب ولمسات كيوت</small></span></button>
+        <button class="hero-theme-option" type="button" data-hero-theme-option="heroes" aria-pressed="false"><span class="hero-theme-emoji hero-float">🦸</span><span>عالم الأبطال<small>أزرق وأحمر وطاقة المغامرة</small></span></button>
+        <button class="hero-theme-option" type="button" data-hero-theme-option="anime" aria-pressed="false"><span class="hero-theme-emoji hero-float">🦋</span><span>أنمي وأميرات<small>بنفسجي ونجوم ولمسات ناعمة</small></span></button>
+        <button class="hero-theme-option" type="button" data-hero-theme-option="gamer" aria-pressed="false"><span class="hero-theme-emoji hero-float">🎮</span><span>جيمينغ نيون<small>ألوان ألعاب ولمعان تركوازي</small></span></button>
+        <button class="hero-theme-option" type="button" data-hero-theme-option="space" aria-pressed="false"><span class="hero-theme-emoji hero-float">🚀</span><span>الفضاء والمغامرة<small>كواكب ونجوم وأجواء خيالية</small></span></button>
+        <button class="hero-theme-option" type="button" data-hero-theme-option="forest" aria-pressed="false"><span class="hero-theme-emoji hero-float">🌿</span><span>الغابة الأصلية<small>الأخضر الهادئ والتركيز</small></span></button>
+      </div>
+      <p class="hero-theme-foot">المودات تغيّر المظهر فقط ولا تمسح مؤقتك أو مهامك أو المصحف أو بياناتك المحفوظة.</p>
+    </div>
+  </section>
+  <nav class="hero-boost-dock" aria-label="أيقونات التحفيز">
+    <span class="hero-boost-label">جرعة تحفيز</span>
+    <button class="hero-boost-icon" type="button" data-boost="focus" aria-label="تحفيز التركيز" title="تركيز">🎯</button>
+    <button class="hero-boost-icon" type="button" data-boost="confidence" aria-label="تحفيز الثقة" title="ثقة">💪</button>
+    <button class="hero-boost-icon" type="button" data-boost="kindness" aria-label="رسالة لطيفة" title="رفق بالنفس">💗</button>
+    <button class="hero-boost-icon" type="button" data-boost="break" aria-label="تذكير بالاستراحة" title="استراحة">☕</button>
+    <button class="hero-boost-icon" type="button" data-boost="dua" aria-label="دعاء للتوفيق" title="دعاء">🤲</button>
+  </nav>
+  <section class="hero-boost-overlay" id="hero-boost-overlay" hidden>
+    <div class="hero-boost-card" role="dialog" aria-modal="true" aria-labelledby="hero-boost-title">
+      <div class="hero-boost-head"><h2 id="hero-boost-title">رسالة صغيرة لك 💚</h2><button class="hero-close" type="button" data-close-boost aria-label="إغلاق">×</button></div>
+      <p class="hero-boost-sub">اضغط على أيقونة التحفيز لتحصل على رسالة جديدة تناسب اللحظة.</p>
+      <div class="hero-boost-message" id="hero-boost-message" aria-live="polite">خطوة صغيرة اليوم تصنع فرقاً كبيراً غداً.</div>
+      <span class="hero-boost-tag" id="hero-boost-tag">رسالة تحفيزية</span>
+      <div class="hero-boost-actions"><button class="hero-boost-action" type="button" id="hero-boost-again">رسالة أخرى ✨</button><button class="hero-boost-action" type="button" id="hero-boost-copy">نسخ الرسالة</button></div>
+      <div class="hero-boost-count" id="hero-boost-count">أنت تجمع لحظات إنجازك، رسالة بعد رسالة.</div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    'use strict';
+    var root=document.documentElement;
+    var modePanel=document.getElementById('hero-mode-overlay');
+    var boostPanel=document.getElementById('hero-boost-overlay');
+    var currentBoost='focus';
+    var currentMessage='';
+    var pools={
+      focus:['ابدأ بعشر دقائق فقط. لا تنتظر الحماس؛ ابدأ وسيأتي معك.','أغلق المشتتات، وافتح درساً واحداً، وامنح نفسك تركيزك الكامل.','كل دقيقة تركيز هي خطوة أقرب إلى هدفك.'],
+      confidence:['أنت قادر على التقدم، حتى لو كان ببطء. الاستمرار أهم من السرعة.','لا تقارن بدايتك بإنجاز غيرك؛ قارن نفسك بما كنت عليه بالأمس.','أنت لا تحتاج إلى الكمال، تحتاج فقط إلى محاولة صادقة جديدة.'],
+      kindness:['خذ نفساً عميقاً. أنت إنسان تتعلم، ومن حقك أن ترتاح.','عامل نفسك بلطف؛ التعب لا يعني أنك فشلت.','تقدمك الصغير يستحق التقدير، فلا تقلل من قيمته.'],
+      break:['استراحة قصيرة وماء وبعض الحركة قد تعيد نشاطك. عد عندما تصبح مستعداً.','ارفع عينيك عن الشاشة، تمدد قليلاً، ثم عُد بهدوء.','الراحة الذكية جزء من خطة النجاح، وليست عكس الاجتهاد.'],
+      dua:['اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً.','رب اشرح لي صدري ويسر لي أمري.','وقل رب زدني علماً.']
+    };
+    var labels={focus:'تحدّي التركيز',confidence:'كلمات ثقة',kindness:'رفق بالنفس',break:'استراحة ذكية',dua:'دعاء وطمأنينة'};
+    function safeGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+    function safeSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+    function applyTheme(name){
+      if(!['kitty','heroes','anime','gamer','space','forest'].includes(name))name='forest';
+      root.setAttribute('data-hero-theme',name);safeSet('hero-bac-theme',name);
+      document.querySelectorAll('[data-hero-theme-option]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.heroThemeOption===name))});
+    }
+    applyTheme(safeGet('hero-bac-theme','forest'));
+    document.getElementById('hero-theme-launch').addEventListener('click',function(){modePanel.hidden=false});
+    modePanel.addEventListener('click',function(e){
+      if(e.target===modePanel||e.target.closest('[data-close-modes]'))modePanel.hidden=true;
+      var b=e.target.closest('[data-hero-theme-option]');if(b)applyTheme(b.dataset.heroThemeOption);
+    });
+    function dailyCount(){
+      var day=new Date().getFullYear()+'-'+(new Date().getMonth()+1)+'-'+new Date().getDate();
+      var saved=safeGet('hero-bac-boost-day','');
+      if(saved!==day){safeSet('hero-bac-boost-day',day);safeSet('hero-bac-boost-count','0')}
+      return parseInt(safeGet('hero-bac-boost-count','0'),10)||0;
+    }
+    function showBoost(kind){
+      currentBoost=kind in pools?kind:'focus';
+      var list=pools[currentBoost];var index=Math.floor(Math.random()*list.length);
+      currentMessage=list[index];
+      document.getElementById('hero-boost-message').textContent=currentMessage;
+      document.getElementById('hero-boost-tag').textContent=labels[currentBoost];
+      var n=dailyCount()+1;safeSet('hero-bac-boost-count',n);
+      document.getElementById('hero-boost-count').textContent='جميل! فتحت '+n+' '+(n===1?'رسالة تحفيزية':'رسائل تحفيزية')+' اليوم 🌟';
+      boostPanel.hidden=false;
+    }
+    document.querySelectorAll('[data-boost]').forEach(function(b){b.addEventListener('click',function(){showBoost(b.dataset.boost)})});
+    document.getElementById('hero-boost-again').addEventListener('click',function(){showBoost(currentBoost)});
+    document.getElementById('hero-boost-copy').addEventListener('click',async function(){
+      try{await navigator.clipboard.writeText(currentMessage);this.textContent='تم النسخ ✓';}
+      catch(e){var ta=document.createElement('textarea');ta.value=currentMessage;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');this.textContent='تم النسخ ✓'}catch(_){this.textContent='تعذر النسخ'}ta.remove()}
+      var self=this;setTimeout(function(){self.textContent='نسخ الرسالة'},1500);
+    });
+    boostPanel.addEventListener('click',function(e){if(e.target===boostPanel||e.target.closest('[data-close-boost]'))boostPanel.hidden=true});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){modePanel.hidden=true;boostPanel.hidden=true}});
+  })();
+  </script>
+
   <script>
  
 (function () { 
