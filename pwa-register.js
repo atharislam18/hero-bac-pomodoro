@@ -28,8 +28,8 @@
     const button = document.createElement('button');
     button.id = 'hero-pwa-install';
     button.type = 'button';
-    button.textContent = '⬇ تثبيت HERO STUDY';
-    button.setAttribute('aria-label', 'تثبيت تطبيق HERO STUDY على هذا الجهاز');
+    button.textContent = '⬇ تثبيت NOOR STUDY';
+    button.setAttribute('aria-label', 'تثبيت تطبيق NOOR STUDY على هذا الجهاز');
     button.hidden = isInstalled();
     button.addEventListener('click', async () => {
       if (deferredPrompt) {
@@ -45,7 +45,7 @@
       } else if (isIOS()) {
         showNote('على iPhone أو iPad: افتح زر المشاركة في Safari ثم اختر «إضافة إلى الشاشة الرئيسية».');
       } else {
-        showNote('من قائمة المتصفح اختر «تثبيت HERO STUDY» أو «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». افتح الموقع عبر HTTPS أولاً.');
+        showNote('من قائمة المتصفح اختر «تثبيت NOOR STUDY» أو «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». افتح الموقع عبر HTTPS أولاً.');
       }
     });
     document.body.appendChild(button);
@@ -62,7 +62,7 @@
     deferredPrompt = null;
     const button = document.getElementById('hero-pwa-install');
     if (button) button.hidden = true;
-    showNote('تم تثبيت HERO STUDY بنجاح. يمكنك فتحه من شاشة التطبيقات.');
+    showNote('تم تثبيت NOOR STUDY بنجاح. يمكنك فتحه من شاشة التطبيقات.');
   });
 
   window.addEventListener('online', setNetworkStatus);
@@ -85,13 +85,13 @@
       await navigator.serviceWorker.ready;
       if (statusText) statusText.textContent = navigator.onLine ? 'جاهز للعمل دون إنترنت' : 'يعمل دون اتصال';
       if (navigator.serviceWorker.controller) {
-        showNote('تم تجهيز نسخة التطبيق الأساسية لهذا الجهاز. افتح HERO STUDY لاحقاً حتى عند انقطاع الإنترنت.');
+        showNote('تم تجهيز نسخة التطبيق الأساسية لهذا الجهاز. افتح NOOR STUDY لاحقاً حتى عند انقطاع الإنترنت.');
       }
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (statusText) statusText.textContent = navigator.onLine ? 'تحديث التطبيق جاهز' : 'يعمل دون اتصال';
       });
     } catch (error) {
-      console.warn('HERO STUDY service worker registration failed:', error);
+      console.warn('NOOR STUDY service worker registration failed:', error);
       if (statusText) statusText.textContent = 'تعذر تفعيل وضع دون اتصال';
       showNote('تعذر تجهيز وضع عدم الاتصال. تأكد من نشر sw.js في جذر الموقع عبر HTTPS.');
     }
