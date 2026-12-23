@@ -5060,16 +5060,18 @@
     } 
  
     window.hbQuickOpenBreakGames = function () { 
-        if (running) { 
-            showToast('أوقف جلسة الدراسة الحالية أو انتظر انتهاءها لفتح الاستراحة'); 
+        const alreadyInBreak = mode === 'break' || mode === 'longBreak'; 
+        if (running && !alreadyInBreak) { 
+            showToast('أكمل جلسة الدراسة أو أوقفها قبل بدء وقت الاستراحة'); 
             return; 
         } 
-        hbSwitchMode('break'); 
+        if (!alreadyInBreak) hbSwitchMode('break'); 
         breakGamesCollapsed = false; 
         document.getElementById('hb-games-body').style.display = 'block'; 
         document.getElementById('hb-games-collapse-btn').textContent = 'إخفاء'; 
         hbOnBreakGamesShow(); 
-        showToast('بدأ وقت الاستراحة! استمتع باللعب، وسيعود المؤقت للدراسة تلقائياً عند انتهائه.');
+        if (!running) hbToggleTimer(); 
+        showToast('بدأ وقت الاستراحة! استمتع باللعب، وسيعود المؤقت للدراسة تلقائياً عند انتهائه.'); 
     }; 
  
     window.hbToggleGamesBody = function () { 
